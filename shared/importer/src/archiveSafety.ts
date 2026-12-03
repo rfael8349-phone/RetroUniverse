@@ -129,14 +129,16 @@ export function inspectArchiveEntries(
       continue;
     }
 
-    const compressed = entry.compressedSizeBytes ?? 0;
-    const ratio = entry.sizeBytes === 0
-      ? 1
-      : compressed === 0 ? Number.POSITIVE_INFINITY : entry.sizeBytes / compressed;
+    if (entry.compressedSizeBytes !== undefined) {
+      const compressed = entry.compressedSizeBytes;
+      const ratio = entry.sizeBytes === 0
+        ? 1
+        : compressed === 0 ? Number.POSITIVE_INFINITY : entry.sizeBytes / compressed;
 
-    if (ratio > limits.maxCompressionRatio) {
-      reject("compression-ratio", "La relación de compresión supera el límite anti-bomba.");
-      continue;
+      if (ratio > limits.maxCompressionRatio) {
+        reject("compression-ratio", "La relación de compresión supera el límite anti-bomba.");
+        continue;
+      }
     }
 
     if (result.expandedBytes + entry.sizeBytes > limits.maxExpandedBytes) {
