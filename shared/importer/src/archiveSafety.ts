@@ -40,7 +40,7 @@ export const DEFAULT_ARCHIVE_SAFETY_LIMITS: ArchiveSafetyLimits = {
 
 /** Normalize only for comparison/storage. Never use an unchecked archive path on disk. */
 export function normalizeArchivePath(path: string): string | null {
-  if (!path || path.includes("\\0")) return null;
+  if (!path || path.includes("\0")) return null;
   const slashPath = path.replace(/\\/g, "/");
 
   if (slashPath.startsWith("/") || slashPath.startsWith("//")) return null;
