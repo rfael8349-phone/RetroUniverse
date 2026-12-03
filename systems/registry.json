@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "systems": [
+    {"id":"magnavox-odyssey","name":"Magnavox Odyssey","category":"dedicated-console","generation":"first","extensions":[],"engine":"custom-or-mame-driver-review","biosRequired":"unknown","status":"planned","notes":"1972 dedicated analog/discrete console; not ROM-cartridge based."},
+    {"id":"pong-dedicated","name":"Dedicated Pong consoles","category":"dedicated-console","generation":"first","extensions":[],"engine":"mame-driver-review","biosRequired":"varies","status":"planned","notes":"Per-model driver assessment; many machines have no user-loadable ROM."},
+    {"id":"atari-2600","name":"Atari 2600","category":"console","generation":"second","extensions":[".a26",".bin"],"engine":"libretro-core-review","biosRequired":false,"status":"planned"},
+    {"id":"nes","name":"Nintendo Entertainment System","category":"console","generation":"8-bit","extensions":[".nes"],"engine":"libretro-core-review","biosRequired":false,"status":"planned"},
+    {"id":"gba","name":"Game Boy Advance","category":"handheld","generation":"32-bit-handheld","extensions":[".gba"],"engine":"libretro-core-review","biosRequired":"optional-core-dependent","status":"planned"},
+    {"id":"snes","name":"Super Nintendo","category":"console","generation":"16-bit","extensions":[".sfc",".smc"],"engine":"libretro-core-review","biosRequired":false,"status":"planned"},
+    {"id":"msdos","name":"MS-DOS","category":"pc","generation":"x86-pc","extensions":[".zip",".dosz",".exe",".com",".bat",".iso",".chd"],"engine":"dosbox-pure-review","biosRequired":false,"status":"planned","inputProfile":"pc-gamepad-first"}
+  ]
+}
