@@ -18,6 +18,13 @@ Extensions are hints only. Validate internal signatures/headers and size before 
 9. LibraryInstaller stages, validates, then commits to app-managed storage.
 10. ImportReport records imported, skipped, duplicate, unsupported, corrupt, and failed items.
 
+## Implemented foundation
+
+- `archiveSafety.ts` validates entry paths, duplicate names, symlinks, encryption flags, per-file size, total expanded size, archive size, and compression ratio before extraction.
+- Vitest cases cover traversal attempts, symlinks, compression bombs, expanded-size limits, and encrypted entries.
+- This module inspects metadata supplied by an archive reader; it is not itself a ZIP/7Z decoder or extractor.
+- ZIP and 7Z reader adapters, streaming extraction, hashing, and end-to-end platform integration remain pending.
+
 ## Archive safety
 - ZIP and 7z extraction must prevent path traversal and absolute paths.
 - Reject symlinks or entries escaping the staging directory.
