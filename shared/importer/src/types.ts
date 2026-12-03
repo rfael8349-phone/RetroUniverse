@@ -13,6 +13,8 @@ export interface ArchiveEntry {
   sizeBytes: number;
   compressedSizeBytes?: number;
   isDirectory: boolean;
+  isSymlink?: boolean;
+  encrypted?: boolean;
 }
 
 export interface DetectedRom {
