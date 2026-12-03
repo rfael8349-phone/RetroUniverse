@@ -1,4 +1,4 @@
-package app.ret universe.importer
+package app.retro.universe.importer
 
 // Skeleton contract: wire this adapter to ACTION_OPEN_DOCUMENT /
 // ACTION_OPEN_DOCUMENT_TREE and persistable URI permissions in the Android app.
